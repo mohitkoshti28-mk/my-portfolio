@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portfolio Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <span class="navbar-brand fw-bold">Portfolio Admin Panel</span>
+            <div>
+                <a href="/" class="btn btn-outline-light btn-sm me-2">View Site</a>
+                <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <div class="card shadow-sm border-0 p-4">
+                    <h5 class="fw-bold mb-3">नया Project जोड़ें</h5>
+                    <form method="POST">
+                        <input type="text" name="title" class="form-control mb-2" placeholder="Project का नाम" required>
+                        <input type="text" name="tech" class="form-control mb-2" placeholder="Technologies (जैसे: Python, SQL)" required>
+                        <textarea name="description" class="form-control mb-2" rows="3" placeholder="Project के बारे में लिखें..." required></textarea>
+                        <input type="url" name="live_link" class="form-control mb-3" placeholder="Live या GitHub लिंक (वैकल्पिक)">
+                        <button type="submit" class="btn btn-success w-100 fw-bold">Add Project</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="card shadow-sm border-0 p-4 mb-4">
+                    <h5 class="fw-bold mb-3">आपके अतिरिक्त Projects</h5>
+                    {% for p in projects %}
+                        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                            <div><strong>{{ p[1] }}</strong> <small class="text-muted">({{ p[2] }})</small></div>
+                            <a href="/delete_project/{{ p[0] }}" class="btn btn-danger btn-sm">Delete</a>
+                        </div>
+                    {% else %}
+                        <p class="text-muted small">कोई अतिरिक्त प्रोजेक्ट नहीं जोड़ा गया है।</p>
+                    {% endfor %}
+                </div>
+
+                <div class="card shadow-sm border-0 p-4">
+                    <h5 class="fw-bold mb-3">आए हुए Messages ({{ messages|length }})</h5>
+                    {% for m in messages %}
+                        <div class="border-bottom py-2">
+                            <strong>{{ m[1] }}</strong> <small class="text-primary">({{ m[2] }})</small>
+                            <p class="mb-0 small text-dark">{{ m[3] }}</p>
+                        </div>
+                    {% else %}
+                        <p class="text-muted small">अभी तक कोई मैसेज नहीं आया है।</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

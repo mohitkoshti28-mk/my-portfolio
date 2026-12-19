@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mohit | Python & Web Developer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background: radial-gradient(circle at top left, #1e293b, #0f172a 60%, #020617); color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; transition: transform 0.3s ease, border-color 0.3s ease; }
+        .glass-card:hover { transform: translateY(-5px); border-color: rgba(56, 189, 248, 0.5); }
+        .navbar-glass { background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .hero-section { padding: 90px 0 75px; background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(99, 102, 241, 0.12)); }
+        .profile-pic {
+            width: 165px;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
+        }
+        .gradient-text { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-padding { padding: 70px 0; }
+        .timeline-item { border-left: 3px solid #38bdf8; padding-left: 20px; position: relative; margin-bottom: 25px; }
+        .timeline-item::before { content: ''; width: 12px; height: 12px; background: #38bdf8; border-radius: 50%; position: absolute; left: -7.5px; top: 6px; }
+        .form-control-dark { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; }
+        .form-control-dark:focus { background: rgba(15, 23, 42, 0.95); border-color: #38bdf8; color: #fff; box-shadow: none; }
+        .form-control-dark::placeholder { color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="/">Mohit<span class="text-info">.dev</span></a>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="#about" class="btn btn-link text-light text-decoration-none btn-sm">About</a>
+                <a href="#services" class="btn btn-link text-light text-decoration-none btn-sm">Services</a>
+                <a href="#skills" class="btn btn-link text-light text-decoration-none btn-sm">Skills</a>
+                <a href="#projects" class="btn btn-link text-light text-decoration-none btn-sm">Projects</a>
+                <a href="#education" class="btn btn-link text-light text-decoration-none btn-sm">Education</a>
+                <a href="#contact" class="btn btn-info btn-sm fw-semibold text-dark px-3">Contact</a>
+                <a href="/admin" class="btn btn-outline-warning btn-sm">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <!-- Profile Photo -->
+            <div class="mb-4">
+                <img src="{{ url_for('static', filename='profile.jpg') }}" alt="Mohit Profile Photo" class="profile-pic">
+            </div>
+            <span class="badge rounded-pill bg-info text-dark px-3 py-2 mb-3 fw-semibold">BCA Student • Python & Web Developer</span>
+            <h1 class="display-4 fw-bold mb-3">नमस्ते, मैं <span class="gradient-text">Mohit</span> हूँ</h1>
+            <p class="lead text-secondary mx-auto mb-4" style="max-width: 650px;">एक उत्साही <strong>Python & Full-Stack Web Developer</strong>। मैं डेटाबेस-आधारित वेब एप्लिकेशन, यूज़र ऑथेंटिकेशन सिस्टम और आधुनिक डैशबोर्ड तैयार करता हूँ।</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="#projects" class="btn btn-info btn-lg fw-bold text-dark px-4">मेरे Projects देखें</a>
+                <a href="#contact" class="btn btn-outline-light btn-lg px-4">मुझसे जुड़ें</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="section-padding container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <h6 class="text-info text-uppercase fw-bold">About Me</h6>
+                <h2 class="fw-bold mb-3">सीखने की लगन और कोडिंग से वास्तविक समाधान</h2>
+                <p class="text-secondary mb-3">
+                    मैं <strong>Bachelor of Computer Applications (Online BCA)</strong> का छात्र हूँ और मुझे <strong>Python, Flask तथा डेटाबेस मैनेजमेंट</strong> के माध्यम से व्यावहारिक वेब एप्लिकेशन बनाने का गहरा शौक है।
+                </p>
+                <p class="text-secondary mb-0">
+                    मेरा लक्ष्य केवल थ्योरी सीखना नहीं, बल्कि असली प्रोजेक्ट्स बनाकर उन्हें क्लाउड पर लाइव करना है—जैसे मेरा <strong>Student Management System</strong>, जिसमें सुरक्षित यूज़र लॉगिन, डेटाबेस स्टोरेज और एडमिन कंट्रोल पैनल शामिल है।
+                </p>
+            </div>
+            <div class="col-lg-5">
+                <div class="row g-3 text-center">
+                    <div class="col-6"><div class="glass-card p-3"><h3 class="fw-bold text-info mb-0">5+</h3><small class="text-secondary">Projects</small></div></div>
+                    <div class="col-6"><div class="glass-card p-3"><h3 class="fw-bold text-info mb-0">6+</h3><small class="text-secondary">Technologies</small></div></div>
+                    <div class="col-6"><div class="glass-card p-3"><h3 class="fw-bold text-success mb-0">BCA</h3><small class="text-secondary">2025 - 2028</small></div></div>
+                    <div class="col-6"><div class="glass-card p-3"><h3 class="fw-bold text-warning mb-0">Live</h3><small class="text-secondary">Cloud Hosted</small></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <section id="services" class="section-padding container border-top border-secondary border-opacity-25">
+        <div class="text-center mb-5"><h6 class="text-info text-uppercase fw-bold">Services</h6><h2 class="fw-bold">मैं क्या बना सकता हूँ?</h2></div>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="glass-card p-4 h-100"><span class="badge bg-primary mb-2">01. Web Apps</span><h5 class="fw-bold">Full-Stack Web Development</h5><p class="text-secondary small mb-0">Python (Flask) और Bootstrap से तेज़ और मोबाइल-फ़्रेंडली वेब एप्लिकेशन।</p></div></div>
+            <div class="col-md-4"><div class="glass-card p-4 h-100"><span class="badge bg-success mb-2">02. Database</span><h5 class="fw-bold">Database & CRUD Systems</h5><p class="text-secondary small mb-0">SQLite और SQL Server के साथ रिकॉर्ड मैनेजमेंट और यूज़र लॉगिन सिस्टम।</p></div></div>
+            <div class="col-md-4"><div class="glass-card p-4 h-100"><span class="badge bg-warning text-dark mb-2">03. Deployment</span><h5 class="fw-bold">Cloud Hosting & Setup</h5><p class="text-secondary small mb-0">लोकल प्रोजेक्ट्स को PythonAnywhere और क्लाउड सर्वर पर लाइव डिप्लॉय करना।</p></div></div>
+        </div>
+    </section>
+
+    <section id="skills" class="section-padding container border-top border-secondary border-opacity-25">
+        <div class="text-center mb-5"><h6 class="text-info text-uppercase fw-bold">Tech Stack</h6><h2 class="fw-bold">Technical Skills</h2></div>
+        <div class="row g-3 justify-content-center">
+            <div class="col-md-5"><div class="glass-card p-4 h-100"><h6 class="fw-bold text-info mb-3">Backend & Database</h6><div class="d-flex flex-wrap gap-2"><span class="badge bg-dark border border-secondary px-3 py-2">Python 3</span><span class="badge bg-dark border border-secondary px-3 py-2">Flask</span><span class="badge bg-dark border border-secondary px-3 py-2">SQLite</span><span class="badge bg-dark border border-secondary px-3 py-2">SQL Server</span><span class="badge bg-dark border border-secondary px-3 py-2">C# / ASP.NET</span></div></div></div>
+            <div class="col-md-5"><div class="glass-card p-4 h-100"><h6 class="fw-bold text-info mb-3">Frontend & Tools</h6><div class="d-flex flex-wrap gap-2"><span class="badge bg-dark border border-secondary px-3 py-2">HTML5</span><span class="badge bg-dark border border-secondary px-3 py-2">CSS3</span><span class="badge bg-dark border border-secondary px-3 py-2">Bootstrap 5</span><span class="badge bg-dark border border-secondary px-3 py-2">VS Code</span><span class="badge bg-dark border border-secondary px-3 py-2">Git & Linux</span></div></div></div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-padding container border-top border-secondary border-opacity-25">
+        <div class="text-center mb-5"><h6 class="text-info text-uppercase fw-bold">Portfolio</h6><h2 class="fw-bold">मेरे प्रमुख Projects</h2></div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="glass-card p-4 h-100 border-info">
+                    <span class="badge bg-success mb-3">Live Hosted Project</span>
+                    <h4 class="fw-bold text-white">Student Management System</h4>
+                    <p class="text-info small mb-2">Python • Flask • SQLite • Bootstrap 5</p>
+                    <p class="text-secondary small">एक पूर्ण-स्टैक वेब एप्लिकेशन जिसमें यूज़र खुद अपना अकाउंट (Signup/Login) बना सकते हैं। इसमें एन्क्रिप्टेड पासवर्ड सुरक्षा, प्रोफ़ाइल कार्ड, लाइव सर्च और Admin User Control पैनल शामिल है।</p>
+                    <a href="https://mohit28.pythonanywhere.com/" target="_blank" class="btn btn-info btn-sm fw-bold text-dark mt-2">Live Website खोलें →</a>
+                </div>
+            </div>
+            {% for p in projects %}
+            <div class="col-md-6">
+                <div class="glass-card p-4 h-100">
+                    <span class="badge bg-primary mb-3">Project</span>
+                    <h4 class="fw-bold text-white">{{ p[1] }}</h4>
+                    <p class="text-info small mb-2">{{ p[2] }}</p>
+                    <p class="text-secondary small">{{ p[3] }}</p>
+                    {% if p[4] %}
+                        <a href="{{ p[4] }}" target="_blank" class="btn btn-outline-info btn-sm mt-2">Project देखें →</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="education" class="section-padding container border-top border-secondary border-opacity-25">
+        <div class="text-center mb-5"><h6 class="text-info text-uppercase fw-bold">Journey</h6><h2 class="fw-bold">Education & Learning</h2></div>
+        <div class="mx-auto" style="max-width: 700px;">
+            <div class="timeline-item">
+                <span class="badge bg-info text-dark mb-1">July 2025 - July 2028</span>
+                <h5 class="fw-bold mb-1">Bachelor of Computer Applications (Online BCA)</h5>
+                <p class="text-secondary small mb-0">कंप्यूटर एप्लिकेशन, Python प्रोग्रामिंग, डेटाबेस मैनेजमेंट सिस्टम (DBMS) और फुल-स्टैक वेब डेवलपमेंट का अध्ययन।</p>
+            </div>
+            <div class="timeline-item">
+                <span class="badge bg-secondary mb-1">Practical Experience</span>
+                <h5 class="fw-bold mb-1">Python & Cloud Web Deployment</h5>
+                <p class="text-secondary small mb-0">Flask फ्रेमवर्क, SQLite डेटाबेस और PythonAnywhere क्लाउड सर्वर पर वास्तविक वेब एप्लिकेशन का निर्माण और होस्टिंग।</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding container border-top border-secondary border-opacity-25">
+        <div class="glass-card p-4 p-md-5 mx-auto" style="max-width: 650px;">
+            <div class="text-center mb-4"><h6 class="text-info text-uppercase fw-bold">Get In Touch</h6><h2 class="fw-bold">संपर्क करें (Contact Me)</h2></div>
+            {% if msg_sent %}<div class="alert alert-success text-center">आपका मैसेज सफलतापूर्वक भेज दिया गया है!</div>{% endif %}
+            <form method="POST" action="/#contact">
+                <div class="mb-3"><input type="text" name="name" class="form-control form-control-dark py-2" placeholder="आपका नाम" required></div>
+                <div class="mb-3"><input type="email" name="email" class="form-control form-control-dark py-2" placeholder="आपका Email" required></div>
+                <div class="mb-4"><textarea name="message" class="form-control form-control-dark" rows="4" placeholder="आपका मैसेज लिखें..." required></textarea></div>
+                <button type="submit" class="btn btn-info w-100 fw-bold text-dark py-2">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 border-top border-secondary border-opacity-25 text-secondary">
+        <small>© 2026 Mohit.dev | Built with Python, Flask & Bootstrap 5</small>
+    </footer>
+</body>
+</html>

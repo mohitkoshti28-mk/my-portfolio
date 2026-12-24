@@ -54,10 +54,18 @@
             <span class="badge rounded-pill bg-info text-dark px-3 py-2 mb-3 fw-semibold">BCA Student • Python & Web Developer</span>
             <h1 class="display-4 fw-bold mb-3">नमस्ते, मैं <span class="gradient-text">Mohit</span> हूँ</h1>
             <p class="lead text-secondary mx-auto mb-4" style="max-width: 650px;">एक उत्साही <strong>Python & Full-Stack Web Developer</strong>। मैं डेटाबेस-आधारित वेब एप्लिकेशन, यूज़र ऑथेंटिकेशन सिस्टम और आधुनिक डैशबोर्ड तैयार करता हूँ।</p>
-            <div class="d-flex justify-content-center gap-3 flex-wrap">
-                <a href="#projects" class="btn btn-info btn-lg fw-bold text-dark px-4">मेरे Projects देखें</a>
-                <a href="#contact" class="btn btn-outline-light btn-lg px-4">मुझसे जुड़ें</a>
-            </div>
+               <div class="d-flex justify-content-center gap-3 flex-wrap mb-4">
+                    <a href="#projects" class="btn btn-info btn-lg fw-bold text-dark px-4">मेरे Projects देखें</a>
+                    <a href="{{ url_for('static', filename='Mohit_Resume.pdf') }}" download class="btn btn-success btn-lg fw-bold px-4">📄 Download Resume</a>
+                    <a href="#contact" class="btn btn-outline-light btn-lg px-4">मुझसे जुड़ें</a>
+                </div>
+
+<!-- GitHub और LinkedIn लिंक -->
+<div class="d-flex justify-content-center gap-3">
+    <a href="https://github.com/mohitkoshti28-mk" target="_blank" class="btn btn-dark border border-secondary btn-sm px-3 py-2">
+        💻 GitHub Profile
+    </a>
+</div>
         </div>
     </header>
 

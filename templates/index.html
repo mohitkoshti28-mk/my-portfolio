@@ -3,255 +3,302 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mohit | Python & Full-Stack Web Developer</title>
+    <title>Mohit | Full-Stack Python & Web Developer</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
-    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        :root {
-            --bg-color: #f4f1ea;
-            --text-color: #18181b;
-            --muted-color: #52525b;
-            --card-bg: #ebe6db;
-            --border-color: #d4cfc3;
-            --accent-color: #b91c1c;
-        }
-        body.night-mode {
-            --bg-color: #121212;
-            --text-color: #f4f1ea;
-            --muted-color: #a1a1aa;
-            --card-bg: #1c1c1e;
-            --border-color: #2e2e32;
-            --accent-color: #f87171;
-        }
         html { scroll-behavior: smooth; }
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Inter', sans-serif;
-            transition: background-color 0.4s ease, color 0.4s ease;
-            line-height: 1.7;
+            background-color: #09090b;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: #fafafa;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
         }
-        h1, h2, h3, h4, .serif-font { font-family: 'Playfair Display', serif; }
-        .editorial-border { border-bottom: 1px solid var(--border-color); }
-        .editorial-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            transition: transform 0.25s ease;
+        /* Top Ambient Glow */
+        .top-glow {
+            position: absolute;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(139, 92, 246, 0.12) 45%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
         }
-        .editorial-card:hover { transform: translateY(-4px); }
-        .profile-stamp {
-            width: 110px;
-            height: 110px;
+        /* Bento Box Styling */
+        .bento-card {
+            background: linear-gradient(145deg, rgba(24, 24, 27, 0.9), rgba(18, 18, 21, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .bento-card:hover {
+            border-color: rgba(96, 165, 250, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.2);
+        }
+        .nav-pill-glass {
+            background: rgba(24, 24, 27, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+        }
+        .profile-avatar {
+            width: 115px;
+            height: 115px;
             object-fit: cover;
-            border-radius: 50%;
-            border: 2px solid var(--text-color);
-            filter: grayscale(20%);
+            border-radius: 24px;
+            border: 2px solid rgba(96, 165, 250, 0.6);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
         }
-        .btn-editorial {
-            background-color: var(--text-color);
-            color: var(--bg-color);
-            border: 1px solid var(--text-color);
-            border-radius: 2px;
-            padding: 10px 24px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-block;
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #c084fc 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .btn-editorial:hover { opacity: 0.85; color: var(--bg-color); }
-        .btn-editorial-outline {
-            background-color: transparent;
-            color: var(--text-color);
-            border: 1px solid var(--text-color);
-            border-radius: 2px;
-            padding: 10px 24px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-block;
+        .code-window {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 14px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
         }
-        .btn-editorial-outline:hover { background-color: var(--text-color); color: var(--bg-color); }
-        /* Interactive Letter Inputs */
-        .letter-input {
-            background: transparent;
-            border: none;
-            border-bottom: 2px dashed var(--accent-color);
-            color: var(--accent-color);
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            padding: 2px 6px;
-            outline: none;
+        .dot { height: 11px; width: 11px; border-radius: 50%; display: inline-block; }
+        .skill-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e4e4e7;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
         }
-        /* Flip Business Card */
-        .flip-card { perspective: 1000px; height: 210px; cursor: pointer; max-width: 380px; margin: auto; }
-        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
-        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
-        .flip-front, .flip-back {
-            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
-            background-color: var(--card-bg); border: 1px solid var(--text-color);
-            padding: 25px; display: flex; flex-direction: column; justify-content: space-between;
+        .input-modern {
+            background: #121215;
+            border: 1px solid #27272a;
+            color: #fff;
+            border-radius: 12px;
         }
-        .flip-back { transform: rotateY(180deg); background-color: var(--text-color); color: var(--bg-color); }
+        .input-modern:focus {
+            background: #18181b;
+            border-color: #60a5fa;
+            color: #fff;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+        }
+        .input-modern::placeholder { color: #71717a; }
     </style>
 </head>
 <body>
-    <!-- Minimal Editorial Navbar -->
-    <nav class="py-3 editorial-border sticky-top" style="background-color: var(--bg-color);">
-        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <a href="/" class="text-decoration-none fw-bold fs-5 serif-font" style="color: var(--text-color);">Mohit.</a>
-            <div class="d-flex align-items-center gap-3 small fw-semibold">
-                <a href="#work" class="text-decoration-none" style="color: var(--text-color);">Work</a>
-                <a href="#stack" class="text-decoration-none" style="color: var(--text-color);">Craft</a>
-                <a href="#letter" class="text-decoration-none" style="color: var(--text-color);">Write a Letter</a>
-                <a href="/admin" class="text-decoration-none text-danger">Admin</a>
-                <button onclick="document.body.classList.toggle('night-mode')" class="btn btn-sm border" style="color: var(--text-color); border-color: var(--text-color) !important;">
-                    Day / Night
-                </button>
-            </div>
-        </div>
-    </nav>
+    <div class="top-glow"></div>
 
-    <!-- Hero Section -->
-    <header class="py-5 editorial-border">
-        <div class="container py-4" style="max-width: 820px;">
-            <div class="d-flex align-items-center gap-4 mb-4 flex-wrap">
-                <img src="{{ url_for('static', filename='profile.jpg') }}" alt="Mohit" class="profile-stamp">
-                <div>
-                    <p class="small text-uppercase tracking-wider mb-1" style="color: var(--muted-color);">Surat, India • Online BCA (2025–2028)</p>
-                    <h1 class="display-4 fw-bold mb-0">One Developer.<br>Full-Stack Execution.</h1>
+    <!-- Floating Pill Navbar -->
+    <div class="container sticky-top pt-3 z-3">
+        <nav class="nav-pill-glass px-4 py-2 d-flex justify-content-between align-items-center mx-auto" style="max-width: 880px;">
+            <a href="/" class="text-white text-decoration-none fw-bold fs-5">Mohit<span class="text-primary">.dev</span></a>
+            <div class="d-flex align-items-center gap-2 gap-md-3 flex-wrap">
+                <a href="#bento-about" class="text-secondary text-decoration-none small fw-semibold">About</a>
+                <a href="#projects" class="text-secondary text-decoration-none small fw-semibold">Projects</a>
+                <a href="#skills" class="text-secondary text-decoration-none small fw-semibold">Stack</a>
+                <a href="#contact" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">Hire / Contact</a>
+                <a href="/admin" class="text-warning text-decoration-none small fw-semibold">Admin</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Modern Hero & Code Window -->
+    <header class="container py-5 mt-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <img src="{{ url_for('static', filename='profile.jpg') }}" alt="Mohit" class="profile-avatar">
+                    <div>
+                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1 mb-2">
+                            ● Open to Internships & Roles
+                        </span>
+                        <h4 class="fw-bold mb-0 text-white">Mohit</h4>
+                        <small class="text-secondary">Surat, India • Online BCA (2025–2028)</small>
+                    </div>
+                </div>
+                <h1 class="display-4 fw-bold mb-3">
+                    Building Scalable <span class="text-gradient">Full-Stack Web Apps</span> with Python.
+                </h1>
+                <p class="text-secondary fs-6 mb-4" style="max-width: 580px;">
+                    I architect clean backend systems with Flask & PostgreSQL and pair them with fast, responsive frontends deployed 24/7 in the cloud.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#projects" class="btn btn-primary btn-lg rounded-3 px-4 fw-semibold">Explore Projects</a>
+                    <a href="{{ url_for('static', filename='Mohit_Resume.pdf') }}" download class="btn btn-outline-light btn-lg rounded-3 px-4">Download CV</a>
+                    <a href="https://github.com" target="_blank" class="btn btn-dark border border-secondary btn-lg rounded-3 px-3">GitHub</a>
+                    <a href="https://linkedin.com" target="_blank" class="btn btn-dark border border-secondary btn-lg rounded-3 px-3">LinkedIn</a>
                 </div>
             </div>
-            <p class="fs-5 mb-4" style="color: var(--muted-color);">
-                I’m <strong>Mohit</strong>. I design the database, write the Python backend, build the user interface, and deploy it live. No bloated agencies—just clean, working software.
-            </p>
-            <div class="d-flex gap-3 flex-wrap">
-                <a href="#work" class="btn-editorial">See What's Open ↓</a>
-                <a href="{{ url_for('static', filename='Mohit_Resume.pdf') }}" download class="btn-editorial-outline">Download Resume (PDF)</a>
-                <a href="https://github.com" target="_blank" class="btn-editorial-outline">GitHub</a>
+
+            <!-- Live Developer Code Card -->
+            <div class="col-lg-5">
+                <div class="code-window p-3 shadow-lg">
+                    <div class="d-flex gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                        <span class="dot bg-danger"></span>
+                        <span class="dot bg-warning"></span>
+                        <span class="dot bg-success"></span>
+                        <small class="text-secondary ms-2">developer_profile.py</small>
+                    </div>
+                    <pre class="mb-0 text-light" style="overflow-x: auto;"><code><span style="color:#ff7b72;">class</span> <span style="color:#d2a8ff;">Developer</span>:
+    <span style="color:#ff7b72;">def</span> <span style="color:#79c0ff;">__init__</span>(self):
+        self.name = <span style="color:#a5d6ff;">"Mohit"</span>
+        self.degree = <span style="color:#a5d6ff;">"Online BCA (2025-2028)"</span>
+        self.stack = [
+            <span style="color:#a5d6ff;">"Python"</span>, <span style="color:#a5d6ff;">"Flask"</span>,
+            <span style="color:#a5d6ff;">"PostgreSQL"</span>, <span style="color:#a5d6ff;">"Bootstrap 5"</span>
+        ]
+        self.live_apps = <span style="color:#79c0ff;">4</span>
+
+    <span style="color:#ff7b72;">def</span> <span style="color:#79c0ff;">status</span>(self):
+        <span style="color:#ff7b72;">return</span> <span style="color:#a5d6ff;">"Ready to build & ship!"</span></code></pre>
+                </div>
             </div>
         </div>
     </header>
-    <!-- Live Work Showcase ("Already Open") -->
-    <section id="work" class="py-5 editorial-border">
-        <div class="container" style="max-width: 820px;">
-            <h2 class="display-6 fw-bold mb-2">Already Open.</h2>
-            <p class="mb-4" style="color: var(--muted-color);">Live web applications running in production with PostgreSQL databases and real user authentication. Click any to test.</p>
-
-            <div class="row g-4">
-                <!-- Featured Project -->
-                <div class="col-md-6">
-                    <div class="editorial-card p-4 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <span class="small text-uppercase fw-bold text-danger">01 • Live Production</span>
-                            <h4 class="fw-bold mt-2">Student Management System</h4>
-                            <p class="small mb-2" style="color: var(--muted-color);">Python • Flask • PostgreSQL • Bootstrap 5</p>
-                            <p class="small">A role-based portal with encrypted user registration, live search filtering, detailed student profile cards, and an Admin user-control dashboard.</p>
-                        </div>
-                        <div class="mt-3 pt-2 border-top" style="border-color: var(--border-color) !important;">
-                            <a href="https://onrender.com" target="_blank" class="fw-bold text-decoration-none" style="color: var(--text-color);">Open Live App →</a>
-                        </div>
-                    </div>
+    <!-- Bento Grid Overview (About, Stats & Education) -->
+    <section id="bento-about" class="container py-4">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="bento-card p-4 h-100">
+                    <span class="text-primary small fw-bold text-uppercase">About Me</span>
+                    <h4 class="fw-bold mt-2 mb-3">Focused on Practical Engineering</h4>
+                    <p class="text-secondary small mb-0">
+                        As a Computer Applications student, I believe the best way to master software engineering is by shipping real products. I have built and deployed end-to-end applications featuring encrypted user authentication, financial tracking charts, automated debt splitting, and dynamic Admin CMS dashboards.
+                    </p>
                 </div>
-
-                <!-- Dynamic Projects from Admin Panel -->
-                {% for p in projects %}
-                <div class="col-md-6">
-                    <div class="editorial-card p-4 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <span class="small text-uppercase fw-bold text-danger">0{{ loop.index + 1 }} • Live Production</span>
-                            <h4 class="fw-bold mt-2">{{ p[1] }}</h4>
-                            <p class="small mb-2" style="color: var(--muted-color);">{{ p[2] }}</p>
-                            <p class="small">{{ p[3] }}</p>
-                        </div>
-                        {% if p[4] %}
-                        <div class="mt-3 pt-2 border-top" style="border-color: var(--border-color) !important;">
-                            <a href="{{ p[4] }}" target="_blank" class="fw-bold text-decoration-none" style="color: var(--text-color);">Open Live App →</a>
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
-                {% endfor %}
             </div>
-        </div>
-    </section>
-
-    <!-- Honest Rules / Philosophy Section -->
-    <section id="stack" class="py-5 editorial-border">
-        <div class="container" style="max-width: 820px;">
-            <h2 class="display-6 fw-bold mb-4">How I Build Software.</h2>
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <h5 class="fw-bold">1. Backend That Doesn't Break</h5>
-                    <p class="small" style="color: var(--muted-color);">Built with Python and Flask, backed by structured PostgreSQL (Neon) and SQLite schemas with hashed password security.</p>
+            <div class="col-lg-3 col-6">
+                <div class="bento-card p-4 h-100 d-flex flex-column justify-content-center text-center">
+                    <h1 class="display-4 fw-bold text-gradient mb-1">4+</h1>
+                    <p class="text-white fw-semibold mb-1">Production Apps</p>
+                    <small class="text-secondary">Hosted on Cloud</small>
                 </div>
-                <div class="col-md-6">
-                    <h5 class="fw-bold">2. Interfaces Built for Humans</h5>
-                    <p class="small" style="color: var(--muted-color);">Fast-loading, mobile-first layouts using HTML5, CSS3, and Bootstrap 5—no unnecessary clutter or slow animations.</p>
-                </div>
-                <div class="col-md-6">
-                    <h5 class="fw-bold">3. Admin Control Included</h5>
-                    <p class="small" style="color: var(--muted-color);">Every project ships with a custom CMS or Admin dashboard so owners can manage users, data, and reports effortlessly.</p>
-                </div>
-                <div class="col-md-6">
-                    <h5 class="fw-bold">4. Continuous Learning (Online BCA)</h5>
-                    <p class="small" style="color: var(--muted-color);">Pursuing Bachelor of Computer Applications (July 2025 – July 2028) while shipping real-world projects every month.</p>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="bento-card p-4 h-100 d-flex flex-column justify-content-center text-center">
+                    <h2 class="fw-bold text-info mb-1">BCA</h2>
+                    <p class="text-white fw-semibold mb-1">2025 – 2028</p>
+                    <small class="text-secondary">Bachelor of Computer Applications</small>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Interactive Fill-in-the-Blank Letter Form (Inspired by Sergio Aoun) -->
-    <section id="letter" class="py-5 editorial-border">
-        <div class="container" style="max-width: 820px;">
-            <h2 class="display-6 fw-bold mb-2">The Other Chair Is Yours.</h2>
-            <p class="mb-4" style="color: var(--muted-color);">Fill in the blanks below to send a message directly to my database.</p>
+    <!-- Featured Projects Section -->
+    <section id="projects" class="container py-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="text-primary small fw-bold text-uppercase">Portfolio</span>
+                <h2 class="fw-bold mb-0">Featured Full-Stack Projects</h2>
+            </div>
+        </div>
 
+        <div class="row g-4">
+            <!-- Core Highlighted Project -->
+            <div class="col-md-6">
+                <div class="bento-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-primary bg-opacity-25 text-info px-3 py-2 rounded-pill">Featured App</span>
+                            <span class="text-success small fw-semibold">● Live</span>
+                        </div>
+                        <h4 class="fw-bold text-white mb-2">Student Management System</h4>
+                        <p class="text-info small mb-3">Python • Flask • PostgreSQL • Bootstrap 5</p>
+                        <p class="text-secondary small">
+                            A multi-role student portal with self-service user registration, encrypted password storage, live search filtering, detailed profile cards, and user activity audit logs.
+                        </p>
+                    </div>
+                    <div class="mt-3 pt-3 border-top border-secondary border-opacity-25">
+                        <a href="https://onrender.com" target="_blank" class="btn btn-outline-info btn-sm rounded-pill px-4 fw-semibold">Launch Live App →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Projects from Admin CMS -->
+            {% for p in projects %}
+            <div class="col-md-6">
+                <div class="bento-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-secondary bg-opacity-25 text-light px-3 py-2 rounded-pill">Full-Stack App</span>
+                            <span class="text-success small fw-semibold">● Live</span>
+                        </div>
+                        <h4 class="fw-bold text-white mb-2">{{ p[1] }}</h4>
+                        <p class="text-info small mb-3">{{ p[2] }}</p>
+                        <p class="text-secondary small">{{ p[3] }}</p>
+                    </div>
+                    {% if p[4] %}
+                    <div class="mt-3 pt-3 border-top border-secondary border-opacity-25">
+                        <a href="{{ p[4] }}" target="_blank" class="btn btn-outline-light btn-sm rounded-pill px-4 fw-semibold">Launch Live App →</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Tech Stack Bento -->
+    <section id="skills" class="container py-4">
+        <div class="bento-card p-4 p-md-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-4">
+                    <span class="text-primary small fw-bold text-uppercase">Capabilities</span>
+                    <h3 class="fw-bold mt-1 mb-2">Technical Stack</h3>
+                    <p class="text-secondary small mb-0">Tools and technologies I use to take projects from local code to cloud production.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="skill-pill">Python 3</span>
+                        <span class="skill-pill">Flask Framework</span>
+                        <span class="skill-pill">PostgreSQL (Neon)</span>
+                        <span class="skill-pill">SQLite</span>
+                        <span class="skill-pill">SQL Server</span>
+                        <span class="skill-pill">C# / .NET</span>
+                        <span class="skill-pill">HTML5 & CSS3</span>
+                        <span class="skill-pill">Bootstrap 5</span>
+                        <span class="skill-pill">JavaScript & Chart.js</span>
+                        <span class="skill-pill">Git & GitHub</span>
+                        <span class="skill-pill">Vercel & Render</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container py-5">
+        <div class="bento-card p-4 p-md-5 mx-auto" style="max-width: 680px;">
+            <div class="text-center mb-4">
+                <span class="text-primary small fw-bold text-uppercase">Contact</span>
+                <h2 class="fw-bold mt-1">Let's Build Something Together</h2>
+                <p class="text-secondary small">Reach out for internships, freelance projects, or collaboration.</p>
+            </div>
             {% if msg_sent %}
-                <div class="alert alert-success rounded-0">Your letter has been delivered to Mohit's desk!</div>
+                <div class="alert alert-success text-center rounded-3">Message sent successfully! I will get back to you soon.</div>
             {% endif %}
-
-            <form method="POST" action="/#letter" class="editorial-card p-4 p-md-5">
-                <p class="fs-5 serif-font" style="line-height: 2.2;">
-                    Dear Mohit,<br>
-                    I’m <input type="text" name="name" class="letter-input" placeholder="Your Name" required> 
-                    (reach me at <input type="email" name="email" class="letter-input" placeholder="your@email.com" required>), 
-                    and I’d like to talk about 
-                    <input type="text" name="message" class="letter-input w-100 mt-2" placeholder="a web app, internship, or project idea..." required>.
-                </p>
-                <button type="submit" class="btn-editorial mt-3">Seal & Send Letter →</button>
+            <form method="POST" action="/#contact">
+                <div class="row g-3">
+                    <div class="col-md-6"><input type="text" name="name" class="form-control input-modern py-2" placeholder="Your Name" required></div>
+                    <div class="col-md-6"><input type="email" name="email" class="form-control input-modern py-2" placeholder="Your Email" required></div>
+                    <div class="col-12"><textarea name="message" class="form-control input-modern" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea></div>
+                    <div class="col-12"><button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-3">Send Message →</button></div>
+                </div>
             </form>
         </div>
     </section>
 
-    <!-- Interactive Flip Business Card -->
-    <footer class="py-5 text-center">
-        <div class="container" style="max-width: 820px;">
-            <p class="small text-uppercase fw-bold mb-3" style="color: var(--muted-color);">Take My Card (Click to flip)</p>
-            <div class="flip-card mb-4" onclick="this.classList.toggle('flipped')">
-                <div class="flip-card-inner">
-                    <div class="flip-front text-start">
-                        <div>
-                            <span class="small text-uppercase text-danger fw-bold">Full-Stack Developer</span>
-                            <h3 class="fw-bold mb-0 mt-1">Mohit</h3>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-end small">
-                            <span>Python • Flask • SQL</span>
-                            <span class="fw-bold">Turn it over ↻</span>
-                        </div>
-                    </div>
-                    <div class="flip-back text-start">
-                        <div>
-                            <h5 class="fw-bold mb-1">Online BCA (2025–2028)</h5>
-                            <p class="small mb-0 opacity-75">Surat, Gujarat, India</p>
-                        </div>
-                        <div class="small">
-                            <div>GitHub: https://github.com</div>
-                            <div>LinkedIn: https://linkedin.com</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <p class="small mb-0" style="color: var(--muted-color);">© 2026 Mohit.dev — Handcrafted with Python, Flask & Editorial Minimalism.</p>
-        </div>
+    <footer class="container py-4 text-center border-top border-secondary border-opacity-25 text-secondary small">
+        <p class="mb-0">© 2026 Mohit.dev • Engineered with Python, Flask & Bootstrap 5</p>
     </footer>
 </body>
 </html>
